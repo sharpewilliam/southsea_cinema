@@ -46,4 +46,31 @@ class CinemaDatabase {
     ''');
   }
 
+
+  Future<void> _createDB(Database db, int version) async {
+    await createTables(db, version);
+
+    await db.insert('bookings', <String, Object?>{
+      'booking_number': 1003,
+      'summary': '2 x The Lord of the Rings: The Return of the King',
+      'total': 25.00,
+      'date': '18/04/2026 12:45',
+    });
+
+    await db.insert('bookings', <String, Object?>{
+      'booking_number': 1002,
+      'summary': '1 x The Lord of the Rings: The Two Towers',
+      'total': 12.50,
+      'date': '02/03/2026 18:10',
+    });
+
+    await db.insert('bookings', <String, Object?>{
+      'booking_number': 1001,
+      'summary': '1 x The Lord of the Rings: The Fellowship of the Ring',
+      'total': 12.50,
+      'date': '11/01/2026 13:02',
+    });
+  }
+
+
 }
