@@ -3,6 +3,8 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/models/basket_item.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
+import 'package:southsea_cinema/models/booking.dart';
+import 'package:southsea_cinema/database/cinema_db.dart';
 
 class BasketView extends StatefulWidget {
   const BasketView({super.key});
@@ -15,6 +17,16 @@ class BasketView extends StatefulWidget {
 
 class _BasketViewState extends State<BasketView> {
   String _confirmationMessage = '';
+
+  String _buildSummary(List<BasketItem> items) {
+    final List<String> parts = [];
+
+    for (final BasketItem item in items) {
+      parts.add('${item.quantity} x ${item.movie.title}');
+    }
+
+    return parts.join(', ');
+  }
 
   Widget _buildEmptyState() {
     return const Center(
