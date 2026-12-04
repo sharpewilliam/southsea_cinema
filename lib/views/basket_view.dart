@@ -37,6 +37,47 @@ class _BasketViewState extends State<BasketView> {
     return '$day/$month/${now.year} $hour:$minute';
   }
 
+  Future<void> _checkout(
+    BasketRepository basket,
+    List<BasketItem> items,
+  ) async {
+    final String summary = _buildSummary(items);
+    final double total = basket.getTotal();
+    final String date = _formatDate(DateTime.now());
+
+    try {
+      final CinemaDatabase database = CinemaDatabase.instance;
+      final int bookingNumber = await database.getNextBookingNumber();
+
+      final Booking booking = Booking(
+        bookingNumber: bookingNumber,
+        summary: summary,
+        total: total,
+        date: date,
+      );
+
+      await database.insertBooking(booking);
+
+      basket.clear();
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _confirmationMessage = 'Booking $bookingNumber saved successfully!';
+      });
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _confirmationMessage = 'Could not save your booking: $error';
+      });
+    }
+  }
+
   Widget _buildEmptyState() {
     return const Center(
       child: Padding(
@@ -77,7 +118,7 @@ class _BasketViewState extends State<BasketView> {
           ),
         ],
       ),
-  );
+    );
   }
 
   Widget _buildTotalRow(String label, String value, {bool emphasise = false}) {
@@ -107,8 +148,7 @@ class _BasketViewState extends State<BasketView> {
     children.add(const SizedBox(height: 16));
 
     children.add(const SizedBox(height: 24));
-    children.add(
-      Padding(
+    children.add(Padding(
         padding: const EdgeInsets.only(right: 48.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -116,10 +156,8 @@ class _BasketViewState extends State<BasketView> {
             Text('Item', style: cinemaHeaderStyle),
             Text('Description', style: cinemaHeaderStyle),
             Text('Price', style: cinemaHeaderStyle)
-        ],
-      )
-      )
-    );
+          ],
+        )));
 
     for (int i = 0; i < items.length; i++) {
       final BasketItem item = items[i];
@@ -127,37 +165,29 @@ class _BasketViewState extends State<BasketView> {
     }
 
     children.add(const SizedBox(height: 24));
-    children.add(
-      _buildTotalRow(
-        'Total to pay',
-        '£${basket.getTotal().toStringAsFixed(2)}',
-        emphasise: true,
-      )
-    );
+    children.add(_buildTotalRow(
+      'Total to pay',
+      '£${basket.getTotal().toStringAsFixed(2)}',
+      emphasise: true,
+    ));
 
-    children.add(
-      SizedBox(
+    children.add(SizedBox(
         width: double.infinity,
         child: PrimaryButton(
-          label: 'Checkout',
-          onPressed: () {
-            setState(() {
-              basket.clear();
-              _confirmationMessage = 'Thank you for your purchase!';
-            });
-          }
-        )
-      )
-    );
+            label: 'Checkout',
+            onPressed: () {
+              setState(() {
+                basket.clear();
+                _confirmationMessage = 'Thank you for your purchase!';
+              });
+            })));
 
     if (_confirmationMessage.isNotEmpty) {
       children.add(const SizedBox(height: 12));
-      children.add(
-        Text(
-          _confirmationMessage,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        )
-      );
+      children.add(Text(
+        _confirmationMessage,
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ));
     }
 
     return Column(
@@ -177,10 +207,8 @@ class _BasketViewState extends State<BasketView> {
           children: [
             _buildEmptyState(),
             const SizedBox(height: 12),
-            Text(
-              _confirmationMessage,
-              style: const TextStyle(fontWeight: FontWeight.bold)
-            ),
+            Text(_confirmationMessage,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
           ],
         );
       } else {
