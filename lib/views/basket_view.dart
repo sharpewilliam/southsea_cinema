@@ -314,7 +314,16 @@ class _BasketViewState extends State<BasketView> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
-        child: content,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            content,
+            const SizedBox(height: 32),
+            const Text('Past Bookings', style: cinemaHeaderStyle),
+            const SizedBox(height: 16),
+            bookingHistory,
+          ],
+        ),
       ),
     );
   }
