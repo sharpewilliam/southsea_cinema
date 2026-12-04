@@ -279,7 +279,35 @@ class _BasketViewState extends State<BasketView> {
     } else {
       content = _buildBasketList(basket, items);
     }
-
+    final Widget bookingHistory;
+    if (_loading) {
+      bookingHistory = const Center(
+        child: CircularProgressIndicator(),
+      );
+    } else if (_errorMessage.isNotEmpty) {
+      bookingHistory = Center(
+        child: Text(_errorMessage),
+      );
+    } else if (_bookings.isEmpty) {
+      bookingHistory = const Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 16.0),
+          child: Text(
+            'No bookings yet',
+            style: TextStyle(fontSize: 16, color: cinemaFontMuted),
+          ),
+        ),
+      );
+    } else {
+      bookingHistory = ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: _bookings.length,
+        itemBuilder: (context, index) {
+          return _buildBookingCard(_bookings[index]);
+        },
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle, style: cinemaHeaderStyle),
