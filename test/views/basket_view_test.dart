@@ -28,8 +28,7 @@ void main() {
   setUp(() async {
     sqfliteFfiInit();
 
-    final Database database =
-        await databaseFactoryFfiNoIsolate.openDatabase(
+    final Database database = await databaseFactoryFfiNoIsolate.openDatabase(
       inMemoryDatabasePath,
       options: OpenDatabaseOptions(
         version: 1,
@@ -45,8 +44,8 @@ void main() {
     await CinemaDatabase.instance.close();
   });
 
-  testWidgets('BasketView displays empty message when basket has no items', (
-    WidgetTester tester) async {
+  testWidgets('BasketView displays empty message when basket has no items',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(home: BasketView()));
 
     expect(find.text('Your basket is empty'), findsOneWidget);
@@ -69,6 +68,27 @@ void main() {
       await tester.pump();
 
       expect(find.text('Your basket is empty'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'BasketView saves a booking when checkout is pressed',
+    (WidgetTester tester) async {
+      BasketRepository.instance.addItem(testBasketItem);
+
+      await tester.pumpWidget(const MaterialApp(home: BasketView()));
+
+      await tester.tap(find.text('Checkout'));
+      await tester.pumpAndSettle();
+
+      final List<Booking> bookings =
+          await CinemaDatabase.instance.getAllBookings();
+
+      expect(bookings.length, 1);
+      expect(bookings.first.bookingNumber, 1001);
+      expect(bookings.first.summary, '2 x The Batman');
+      expect(bookings.first.total, 20.00);
+      expect(BasketRepository.instance.getItems(), isEmpty);
     },
   );
 }
