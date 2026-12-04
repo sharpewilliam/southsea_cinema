@@ -2,10 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/database/cinema_db.dart';
 import 'package:southsea_cinema/models/booking.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:path/path.dart';
 
 void main() {
   setUp(() async {
     sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
     final Database database = await databaseFactoryFfiNoIsolate.openDatabase(
       inMemoryDatabasePath,
       options: OpenDatabaseOptions(
@@ -84,5 +86,23 @@ void main() {
     expect(bookings[0].bookingNumber, 1003);
     expect(bookings[1].bookingNumber, 1002);
     expect(bookings[2].bookingNumber, 1001);
+  });
+
+  test('The database is initialised when no database is cached', () async {
+    await CinemaDatabase.instance.close();
+
+    final String folder = await getDatabasesPath();
+    final String filePath = join(folder, 'cinema_data.db');
+
+    await deleteDatabase(filePath);
+
+    final Database database = await CinemaDatabase.instance.database;
+
+    expect(database.isOpen, true);
+
+    final List<Map<String, Object?>> bookings =
+        await database.query('bookings');
+
+    expect(bookings.length, 3);
   });
 }
