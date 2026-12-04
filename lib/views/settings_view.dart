@@ -10,7 +10,14 @@ const String prefEmail = 'user_email';
 const String prefNewsletter = 'user_newsletter';
 
 class SettingsView extends StatefulWidget {
-  const SettingsView({super.key});
+  final ThemeMode themeMode;
+  final Future<void> Function(ThemeMode) onThemeChanged;
+
+  const SettingsView({
+    super.key,
+    required this.themeMode,
+    required this.onThemeChanged,
+  });
 
   @override
   State<SettingsView> createState() => _SettingsViewState();
@@ -129,12 +136,12 @@ class _SettingsViewState extends State<SettingsView> {
             TextField(
               controller: _nameController,
               style: TextStyle(
-                color: cinemaFontWhite,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               decoration: InputDecoration(
                 labelText: 'Name',
                 labelStyle: TextStyle(
-                  color: cinemaFontMuted,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 focusedBorder: UnderlineInputBorder(
                   borderSide: BorderSide(
@@ -146,12 +153,12 @@ class _SettingsViewState extends State<SettingsView> {
             TextField(
               controller: _addressController,
               style: TextStyle(
-                color: cinemaFontWhite,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               decoration: InputDecoration(
                 labelText: 'Address',
                 labelStyle: TextStyle(
-                  color: cinemaFontMuted,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 focusedBorder: UnderlineInputBorder(
                   borderSide: BorderSide(
@@ -163,12 +170,12 @@ class _SettingsViewState extends State<SettingsView> {
             TextField(
               controller: _emailController,
               style: TextStyle(
-                color: cinemaFontWhite,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               decoration: InputDecoration(
                 labelText: 'Email',
                 labelStyle: TextStyle(
-                  color: cinemaFontMuted,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 focusedBorder: UnderlineInputBorder(
                   borderSide: BorderSide(
@@ -180,9 +187,25 @@ class _SettingsViewState extends State<SettingsView> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(
+                'Light Mode',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+              activeTrackColor: cinemaBrand,
+              value: widget.themeMode == ThemeMode.light,
+              onChanged: (bool value) {
+                widget.onThemeChanged(
+                  value ? ThemeMode.light : ThemeMode.dark,
+                );
+              },
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
                 'Receive Newsletter',
                 style: TextStyle(
-                  color: cinemaFontWhite,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               activeTrackColor: cinemaBrand,
