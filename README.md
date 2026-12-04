@@ -30,11 +30,13 @@ The app is designed for Flutter Web and can be run in Chrome or Edge. The layout
 ```bash
 git clone https://github.com/sharpewilliam/southsea_cinema.git
 cd southsea_cinema
+```
 
 ### Install dependencies
 
 ```bash
 flutter pub get
+```
 
 ### Run
 
@@ -43,6 +45,7 @@ To run the application in Chrome:
 ```bash
 flutter run -d chrome
 flutter run -d edge
+```
 
 ## Tests
 
@@ -51,6 +54,7 @@ Run the automated unit and widget tests with:
 ```bash
 flutter test
 flutter test --coverage
+```
 
 ## Project structure
 
