@@ -18,5 +18,27 @@ void main() {
       expect(find.text('Receive Newsletter'), findsOneWidget);
       expect(find.text('Save Settings'), findsOneWidget);
     });
+    testWidgets('changes the newsletter setting', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: SettingsView(),
+        ),
+      );
+
+      SwitchListTile newsletterSwitch = tester.widget(
+        find.byType(SwitchListTile),
+      );
+
+      expect(newsletterSwitch.value, isFalse);
+
+      await tester.tap(find.byType(SwitchListTile));
+      await tester.pump();
+
+      newsletterSwitch = tester.widget(
+        find.byType(SwitchListTile),
+      );
+
+      expect(newsletterSwitch.value, isTrue);
+    });
   });
 }
