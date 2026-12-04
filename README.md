@@ -4,11 +4,11 @@ This repository contains the coursework starter project for students enrolled in
 
 ## Overview
 
-Your task is to recreate a mobile-friendly version of the Southsea Cinema website using Flutter. You must begin by forking this starter repository, then build your own version of the app step by step as you work through the weekly worksheets.
+Southsea Cinema is a Flutter application developed as part of the Programming Applications and Programming Languages (M30235) and User Experience Design and Implementation (M32605) coursework at the University of Portsmouth.
 
-Reference website: [Southsea Cinema](https://southseacinema.savoysystems.co.uk/SouthseaCinema.dll/)
+The application allows users to browse films, view screening information, book tickets, manage their basket, and save their settings.
 
-The starter app is deliberately minimal. It contains only a basic theme, an empty home page, a small drawer, and a default widget test. You are expected to add screens, widgets, data models, tests, persistence, and cloud services during the coursework.
+The project is developed progressively using the weekly coursework worksheets, covering Flutter development, navigation, state management, JSON assets, saved preferences, database storage, testing, and debugging.
 
 ## Getting Started
 
@@ -136,27 +136,28 @@ flutter pub get
 flutter run -d chrome
 ```
 
+The application can be run in Chrome or Edge using Flutter's web support. Make sure the required dependencies have been installed before running the application.
+
+## Features
+
+- Browse available films and view their details.
+- View film screening times, age ratings, and ticket prices.
+- Select ticket quantities and place bookings.
+- Add bookings to a basket and view the total price.
+- Save and manage application settings.
+- Switch between light and dark themes.
+- Store booking information using a local database.
+- Load film information from a JSON asset.
+- Run automated tests for application functionality.
+
 ## Project Structure
 
-The starter repository is intentionally small:
+The project contains the following main folders:
 
-```text
-southsea_cinema/
-├── lib/
-│   ├── constants.dart          # Shared colours, text styles, and app title
-│   ├── main.dart               # Main app and route setup
-│   ├── views/
-│   │   ├── home_view.dart      # Starter home page
-│   │   └── movie_listing.dart  # Empty movie listing page
-│   └── widgets/
-│       └── nav_drawer.dart     # Minimal starter drawer
-├── test/
-│   └── widget_test.dart        # Basic widget test
-├── pubspec.yaml                # Project dependencies
-└── README.md                   # This file
-```
-
-You will add more files and folders as the coursework develops.
+- `lib/` contains the application code, including views, models, repositories, widgets, and database functionality.
+- `assets/` contains the movie data and images used by the application.
+- `test/` contains tests organised into folders that mirror the `lib/` structure.
+- `pubspec.yaml` contains the project dependencies and asset configuration.
 
 ## Help with Coursework
 
