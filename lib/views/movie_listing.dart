@@ -25,15 +25,9 @@ class _MovieOrderState extends State<MovieOrder> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-          title: const Text(appTitle),
-        ),
-        drawer: const NavDrawer(),
+        title: const Text('Southsea Cinema'),
+      ),
+      drawer: const NavDrawer(),
         body: Padding(
           padding: EdgeInsets.all(cinemaPadding),
           child: LayoutBuilder(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/models/basket_item.dart';
+import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 import 'package:southsea_cinema/models/booking.dart';
 import 'package:southsea_cinema/database/cinema_db.dart';
@@ -169,22 +170,30 @@ class _BasketViewState extends State<BasketView> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${item.quantity} x ${item.movie.ticketPrice}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text('£${item.totalPrice.toStringAsFixed(2)}'),
-              ],
+            flex: 1,
+            child: Text(
+              '${item.quantity} x ${item.movie.title}',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              item.movie.synopsis,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Text('£${item.totalPrice.toStringAsFixed(2)}'),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, color: cinemaBrand),
@@ -237,23 +246,32 @@ class _BasketViewState extends State<BasketView> {
     children.add(const SizedBox(height: 16));
 
     children.add(const SizedBox(height: 24));
+
     children.add(Padding(
         padding: const EdgeInsets.only(right: 48.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Item',
-                style: cinemaHeaderStyle.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                )),
-            Text('Description',
-                style: cinemaHeaderStyle.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                )),
-            Text('Price',
-                style: cinemaHeaderStyle.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                )),
+            Expanded(
+              flex: 1,
+              child: Text('Item',
+                  style: cinemaHeaderStyle.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  )),
+            ),
+            Expanded(
+              flex: 2,
+              child: Text('Description',
+                  style: cinemaHeaderStyle.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  )),
+            ),
+            Expanded(
+              flex: 1,
+              child: Text('Price',
+                  style: cinemaHeaderStyle.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  )),
+            ),
           ],
         )));
 
@@ -352,8 +370,9 @@ class _BasketViewState extends State<BasketView> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: const Text(appTitle),
+        title: const Text('Southsea Cinema'),
       ),
+      drawer: const NavDrawer(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
