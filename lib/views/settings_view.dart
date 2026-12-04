@@ -30,6 +30,8 @@ class _SettingsViewState extends State<SettingsView> {
     _nameController = TextEditingController();
     _addressController = TextEditingController();
     _emailController = TextEditingController();
+
+    _loadSettings();
   }
 
   @override
