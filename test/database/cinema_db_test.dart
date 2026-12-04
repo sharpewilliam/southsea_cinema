@@ -20,4 +20,13 @@ void main() {
     await CinemaDatabase.instance.close();
   });
 
+  Booking buildBooking(int bookingNumber, String summary, double total) {
+    return Booking(
+      bookingNumber: bookingNumber,
+      summary: summary,
+      total: total,
+      date: '01/01/2026 10:00',
+    );
+  }
+
 }
