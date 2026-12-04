@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/models/user_settings.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -32,90 +34,110 @@ class _SettingsViewState extends State<SettingsView> {
     super.dispose();
   }
 
-  @override
-Widget build(BuildContext context) {
-  return Scaffold(
-    appBar: AppBar(
-      title: Text(
-        'My Settings',
-        style: cinemaHeaderStyle,
+  void _saveSettings() {
+    final UserSettings settings = UserSettings(
+      name: _nameController.text,
+      address: _addressController.text,
+      email: _emailController.text,
+      receiveNewsletter: _receiveNewsletter,
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Settings saved for ${settings.name}'),
       ),
-    ),
-    body: SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            controller: _nameController,
-            style: TextStyle(
-              color: cinemaFontWhite,
-            ),
-            decoration: InputDecoration(
-              labelText: 'Name',
-              labelStyle: TextStyle(
-                color: cinemaFontMuted,
-              ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(
-                  color: cinemaBrand,
-                ),
-              ),
-            ),
-          ),
-          TextField(
-            controller: _addressController,
-            style: TextStyle(
-              color: cinemaFontWhite,
-            ),
-            decoration: InputDecoration(
-              labelText: 'Address',
-              labelStyle: TextStyle(
-                color: cinemaFontMuted,
-              ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(
-                  color: cinemaBrand,
-                ),
-              ),
-            ),
-          ),
-          TextField(
-            controller: _emailController,
-            style: TextStyle(
-              color: cinemaFontWhite,
-            ),
-            decoration: InputDecoration(
-              labelText: 'Email',
-              labelStyle: TextStyle(
-                color: cinemaFontMuted,
-              ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(
-                  color: cinemaBrand,
-                ),
-              ),
-            ),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              'Receive Newsletter',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'My Settings',
+          style: cinemaHeaderStyle,
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _nameController,
               style: TextStyle(
                 color: cinemaFontWhite,
               ),
+              decoration: InputDecoration(
+                labelText: 'Name',
+                labelStyle: TextStyle(
+                  color: cinemaFontMuted,
+                ),
+                focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(
+                    color: cinemaBrand,
+                  ),
+                ),
+              ),
             ),
-            activeTrackColor: cinemaBrand,
-            value: _receiveNewsletter,
-            onChanged: (bool value) {
-              setState(() {
-                _receiveNewsletter = value;
-              });
-            },
-          ),
-        ],
+            TextField(
+              controller: _addressController,
+              style: TextStyle(
+                color: cinemaFontWhite,
+              ),
+              decoration: InputDecoration(
+                labelText: 'Address',
+                labelStyle: TextStyle(
+                  color: cinemaFontMuted,
+                ),
+                focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(
+                    color: cinemaBrand,
+                  ),
+                ),
+              ),
+            ),
+            TextField(
+              controller: _emailController,
+              style: TextStyle(
+                color: cinemaFontWhite,
+              ),
+              decoration: InputDecoration(
+                labelText: 'Email',
+                labelStyle: TextStyle(
+                  color: cinemaFontMuted,
+                ),
+                focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(
+                    color: cinemaBrand,
+                  ),
+                ),
+              ),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                'Receive Newsletter',
+                style: TextStyle(
+                  color: cinemaFontWhite,
+                ),
+              ),
+              activeTrackColor: cinemaBrand,
+              value: _receiveNewsletter,
+              onChanged: (bool value) {
+                setState(() {
+                  _receiveNewsletter = value;
+                });
+              },
+            ),
+            const SizedBox(height: 16.0),
+            PrimaryButton(
+              label: 'Save Settings',
+              onPressed: _saveSettings,
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
