@@ -125,7 +125,9 @@ class _SettingsViewState extends State<SettingsView> {
       appBar: AppBar(
         title: Text(
           'My Settings',
-          style: cinemaHeaderStyle,
+          style: cinemaHeaderStyle.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
       ),
       body: SingleChildScrollView(
