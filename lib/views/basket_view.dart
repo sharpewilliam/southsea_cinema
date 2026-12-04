@@ -71,6 +71,37 @@ class _BasketViewState extends State<BasketView> {
     }
   }
 
+  Widget _buildBookingCard(Booking booking) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Booking #${booking.bookingNumber}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text('£${booking.total.toStringAsFixed(2)}'),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(booking.summary),
+            const SizedBox(height: 4),
+            Text(
+              booking.date,
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _checkout(
     BasketRepository basket,
     List<BasketItem> items,
