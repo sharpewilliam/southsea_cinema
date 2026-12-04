@@ -66,3 +66,23 @@ flutter test --coverage
 - `assets/data/` contains the bundled film information.
 - `assets/images/` contains film poster images.
 - `test/` contains the automated tests, organised around the application code.
+
+## Screenshots
+
+### Home
+
+The home screen displays the available films and their screening information.
+
+![A screenshot of the Southsea Cinema home screen](images/home_screen_snapshot.png)
+
+### Basket
+
+Users can add films to their basket, adjust ticket quantities, and view the total price.
+
+![A screenshot of the Southsea Cinema basket](images/basket_snapshot.png)
+
+### Settings
+
+Users can manage their application settings and switch between light and dark themes.
+
+![A screenshot of the Southsea Cinema settings](images/settings_snapshot.png)
