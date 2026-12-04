@@ -108,4 +108,30 @@ void main() {
       );
     },
   );
+
+  testWidgets('Checkout keeps the basket when saving fails', (
+    WidgetTester tester,
+  ) async {
+    BasketRepository.instance.addItem(testBasketItem);
+
+    await tester.runAsync(() async {
+      final Database database = await CinemaDatabase.instance.database;
+      await database.execute('DROP TABLE bookings');
+    });
+
+    await tester.pumpWidget(const MaterialApp(home: BasketView()));
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Checkout'));
+      await tester.pumpAndSettle();
+    });
+    await tester.pumpAndSettle();
+
+    expect(BasketRepository.instance.getItems().length, 1);
+    expect(find.text('2 x 10.0'), findsOneWidget);
+    expect(find.text('£20.00'), findsWidgets);
+    expect(
+      find.textContaining('Could not save your booking'),
+      findsOneWidget,
+    );
+  });
 }
