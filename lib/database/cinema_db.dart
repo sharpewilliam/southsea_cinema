@@ -79,5 +79,20 @@ class CinemaDatabase {
   }
 
 
+  Future<List<Booking>> getAllBookings() async {
+    final Database db = await database;
+    final List<Map<String, Object?>> records = await db.query(
+      'bookings',
+      orderBy: 'booking_number DESC',
+    );
+
+    final List<Booking> bookings = [];
+    for (final Map<String, Object?> row in records) {
+      bookings.add(Booking.fromMap(row));
+    }
+    return bookings;
+  }
+
+
 
 }
