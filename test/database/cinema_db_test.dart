@@ -29,4 +29,24 @@ void main() {
     );
   }
 
+  test('A booking can be saved and read back', () async {
+    final int id = await CinemaDatabase.instance.insertBooking(
+      buildBooking(1001, '1 x The Lord of the Rings: The Return of the King', 12.50),
+    );
+
+    expect(id, greaterThan(0));
+
+    final List<Booking> bookings =
+        await CinemaDatabase.instance.getAllBookings();
+
+    expect(bookings.length, 1);
+    expect(bookings[0].id, id);
+    expect(bookings[0].bookingNumber, 1001);
+    expect(
+      bookings[0].summary,
+      '1 x The Lord of the Rings: The Return of the King',
+    );
+    expect(bookings[0].total, 12.50);
+  });
+
 }
