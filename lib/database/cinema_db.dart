@@ -72,5 +72,12 @@ class CinemaDatabase {
     });
   }
 
+  Future<int> insertBooking(Booking booking) async {
+    final Database db = await database;
+    final int id = await db.insert('bookings', booking.toMap());
+    return id;
+  }
+
+
 
 }
