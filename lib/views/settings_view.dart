@@ -82,13 +82,28 @@ class _SettingsViewState extends State<SettingsView> {
     });
   }
 
-  void _saveSettings() {
+  Future<void> _saveSettings() async {
+    final String name = _nameController.text.trim();
+    final String address = _addressController.text.trim();
+    final String email = _emailController.text.trim();
+
+    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
+
+    await prefs.setString(prefName, name);
+    await prefs.setString(prefAddress, address);
+    await prefs.setString(prefEmail, email);
+    await prefs.setBool(prefNewsletter, _receiveNewsletter);
+
     final UserSettings settings = UserSettings(
-      name: _nameController.text,
-      address: _addressController.text,
-      email: _emailController.text,
+      name: name,
+      address: address,
+      email: email,
       receiveNewsletter: _receiveNewsletter,
     );
+
+    if (!mounted) {
+      return;
+    }
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
