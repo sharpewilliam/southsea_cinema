@@ -46,7 +46,12 @@ class _MovieOrderState extends State<MovieOrder> {
               }
               return ListView(
                 children: [
-                  Text(widget.movie.title, style: cinemaHeaderStyle),
+                  Text(
+                    widget.movie.title,
+                    style: cinemaHeaderStyle.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
                   SizedBox(height: largeSpacing),
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Image.asset(
@@ -72,17 +77,25 @@ class _MovieOrderState extends State<MovieOrder> {
                       "Please note that any discounts / membership benifits will be applied once you have selected your tickets and proceed to checkout."),
                   SizedBox(height: largeSpacing),
                   Text("Select Quantity (Max 5)"),
-                  Text("Tickets", style: cinemaHeaderStyle),
+                  Text(
+                    "Tickets",
+                    style: cinemaHeaderStyle.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     spacing: 20,
                     children: [
                       DropdownMenu<int>(
                         initialSelection: 0,
-                        textStyle: TextStyle(color: cinemaFontWhite),
+                        textStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                         menuStyle: MenuStyle(
-                          backgroundColor:
-                              WidgetStatePropertyAll(cinemaFontWhite),
+                          backgroundColor: WidgetStatePropertyAll(
+                            Theme.of(context).colorScheme.surface,
+                          ),
                         ),
                         onSelected: (int? value) {
                           if (value != null) {
@@ -128,7 +141,12 @@ class _MovieOrderState extends State<MovieOrder> {
                       }
                     },
                   ),
-                  Text(orderMessage),
+                  Text(
+                    orderMessage,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
                 ],
               );
             },
