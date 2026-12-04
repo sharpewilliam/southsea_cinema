@@ -4,6 +4,9 @@ import 'package:southsea_cinema/models/basket_item.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
+import 'package:southsea_cinema/models/booking.dart';
+import 'package:southsea_cinema/database/cinema_db.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const Movie testMovie = Movie(
   id: 'test_movie',
@@ -22,8 +25,24 @@ const BasketItem testBasketItem = BasketItem(
 );
 
 void main() {
-  setUp(() {
+  setUp(() async {
+    sqfliteFfiInit();
+
+    final Database database =
+        await databaseFactoryFfiNoIsolate.openDatabase(
+      inMemoryDatabasePath,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: CinemaDatabase.instance.createTables,
+      ),
+    );
+
+    CinemaDatabase.instance.setDatabase(database);
     BasketRepository.instance.clear();
+  });
+
+  tearDown(() async {
+    await CinemaDatabase.instance.close();
   });
 
   testWidgets('BasketView displays empty message when basket has no items', (
