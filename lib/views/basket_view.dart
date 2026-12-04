@@ -28,6 +28,15 @@ class _BasketViewState extends State<BasketView> {
     return parts.join(', ');
   }
 
+  String _formatDate(DateTime now) {
+    final String day = now.day.toString().padLeft(2, '0');
+    final String month = now.month.toString().padLeft(2, '0');
+    final String hour = now.hour.toString().padLeft(2, '0');
+    final String minute = now.minute.toString().padLeft(2, '0');
+
+    return '$day/$month/${now.year} $hour:$minute';
+  }
+
   Widget _buildEmptyState() {
     return const Center(
       child: Padding(
