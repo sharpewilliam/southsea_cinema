@@ -134,4 +134,14 @@ void main() {
       findsOneWidget,
     );
   });
+  
+  testWidgets('BasketView shows a message when there are no bookings', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: BasketView()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Past Bookings'), findsOneWidget);
+    expect(find.text('No bookings yet'), findsOneWidget);
+  });
 }
