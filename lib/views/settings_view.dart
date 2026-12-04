@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:southsea_cinema/constants.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -32,14 +33,89 @@ class _SettingsViewState extends State<SettingsView> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Settings'),
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(
+      title: Text(
+        'My Settings',
+        style: cinemaHeaderStyle,
       ),
-      body: const Center(
-        child: Text('Settings Here'),
+    ),
+    body: SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _nameController,
+            style: TextStyle(
+              color: cinemaFontWhite,
+            ),
+            decoration: InputDecoration(
+              labelText: 'Name',
+              labelStyle: TextStyle(
+                color: cinemaFontMuted,
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: cinemaBrand,
+                ),
+              ),
+            ),
+          ),
+          TextField(
+            controller: _addressController,
+            style: TextStyle(
+              color: cinemaFontWhite,
+            ),
+            decoration: InputDecoration(
+              labelText: 'Address',
+              labelStyle: TextStyle(
+                color: cinemaFontMuted,
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: cinemaBrand,
+                ),
+              ),
+            ),
+          ),
+          TextField(
+            controller: _emailController,
+            style: TextStyle(
+              color: cinemaFontWhite,
+            ),
+            decoration: InputDecoration(
+              labelText: 'Email',
+              labelStyle: TextStyle(
+                color: cinemaFontMuted,
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: cinemaBrand,
+                ),
+              ),
+            ),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              'Receive Newsletter',
+              style: TextStyle(
+                color: cinemaFontWhite,
+              ),
+            ),
+            activeTrackColor: cinemaBrand,
+            value: _receiveNewsletter,
+            onChanged: (bool value) {
+              setState(() {
+                _receiveNewsletter = value;
+              });
+            },
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 }
