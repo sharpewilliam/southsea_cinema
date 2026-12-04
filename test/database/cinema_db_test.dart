@@ -49,4 +49,19 @@ void main() {
     expect(bookings[0].total, 12.50);
   });
 
+  test('The next booking number increases from the highest number', () async {
+    expect(
+      await CinemaDatabase.instance.getNextBookingNumber(),
+      1001,
+    );
+
+    await CinemaDatabase.instance.insertBooking(
+      buildBooking(1005, '1 x The Lord of the Rings: The Two Towers', 12.50),
+    );
+
+    expect(
+      await CinemaDatabase.instance.getNextBookingNumber(),
+      1006,
+    );
+  });
 }
