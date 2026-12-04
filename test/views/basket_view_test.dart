@@ -134,7 +134,7 @@ void main() {
       findsOneWidget,
     );
   });
-  
+
   testWidgets('BasketView shows a message when there are no bookings', (
     WidgetTester tester,
   ) async {
@@ -143,5 +143,27 @@ void main() {
 
     expect(find.text('Past Bookings'), findsOneWidget);
     expect(find.text('No bookings yet'), findsOneWidget);
+  });
+
+  testWidgets('BasketView shows saved bookings', (
+    WidgetTester tester,
+  ) async {
+    final Booking booking = Booking(
+      bookingNumber: 1001,
+      summary: '2 x The Batman',
+      total: 20.00,
+      date: '04/12/2026 18:30',
+    );
+
+    await CinemaDatabase.instance.insertBooking(booking);
+
+    await tester.pumpWidget(const MaterialApp(home: BasketView()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Past Bookings'), findsOneWidget);
+    expect(find.text('Booking #1001'), findsOneWidget);
+    expect(find.text('2 x The Batman'), findsOneWidget);
+    expect(find.text('£20.00'), findsOneWidget);
+    expect(find.text('04/12/2026 18:30'), findsOneWidget);
   });
 }
