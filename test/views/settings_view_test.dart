@@ -18,6 +18,7 @@ void main() {
       expect(find.text('Receive Newsletter'), findsOneWidget);
       expect(find.text('Save Settings'), findsOneWidget);
     });
+
     testWidgets('changes the newsletter setting', (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -39,6 +40,27 @@ void main() {
       );
 
       expect(newsletterSwitch.value, isTrue);
+    });
+
+    testWidgets('saves the entered settings', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: SettingsView(),
+        ),
+      );
+
+      await tester.enterText(
+        find.byType(TextField).at(0),
+        'Alex Smith',
+      );
+
+      await tester.tap(find.text('Save Settings'));
+      await tester.pump();
+
+      expect(
+        find.text('Settings saved for Alex Smith'),
+        findsOneWidget,
+      );
     });
   });
 }
