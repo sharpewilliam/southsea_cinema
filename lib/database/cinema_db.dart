@@ -46,7 +46,6 @@ class CinemaDatabase {
     ''');
   }
 
-
   Future<void> _createDB(Database db, int version) async {
     await createTables(db, version);
 
@@ -78,7 +77,6 @@ class CinemaDatabase {
     return id;
   }
 
-
   Future<List<Booking>> getAllBookings() async {
     final Database db = await database;
     final List<Map<String, Object?>> records = await db.query(
@@ -93,6 +91,29 @@ class CinemaDatabase {
     return bookings;
   }
 
+  Future<int> getNextBookingNumber() async {
+    final Database db = await database;
+    final List<Map<String, Object?>> records = await db.rawQuery(
+      'SELECT MAX(booking_number) as max_num FROM bookings',
+    );
 
+    if (records.isEmpty) {
+      return 1001;
+    }
+    final Object? maxValue = records[0]['max_num'];
+    if (maxValue == null) {
+      return 1001;
+    }
 
+    final int currentMax = maxValue as int;
+    return currentMax + 1;
+  }
+
+  Future<void> close() async {
+    final Database? cachedDatabase = _database;
+    if (cachedDatabase != null) {
+      await cachedDatabase.close();
+      _database = null;
+    }
+  }
 }
