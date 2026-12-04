@@ -64,6 +64,7 @@ class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
       theme: ThemeData.light().copyWith(
         scaffoldBackgroundColor: cinemaLightBackground,
         colorScheme: ColorScheme.fromSeed(
+          brightness: Brightness.light,
           seedColor: cinemaBrand,
           primary: cinemaBrand,
           surface: cinemaLightSurface,
@@ -80,6 +81,7 @@ class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
       darkTheme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: cinemaBackground,
         colorScheme: ColorScheme.fromSeed(
+          brightness: Brightness.dark,
           seedColor: cinemaBrand,
           primary: cinemaBrand,
           surface: cinemaSurface,
