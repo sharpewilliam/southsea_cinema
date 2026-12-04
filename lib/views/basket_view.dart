@@ -176,10 +176,7 @@ class _BasketViewState extends State<BasketView> {
         child: PrimaryButton(
             label: 'Checkout',
             onPressed: () {
-              setState(() {
-                basket.clear();
-                _confirmationMessage = 'Thank you for your purchase!';
-              });
+              _checkout(basket, items);
             })));
 
     if (_confirmationMessage.isNotEmpty) {
