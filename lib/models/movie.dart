@@ -29,17 +29,16 @@ class Movie {
     final screeningTime = json['screeningTime'] as String;
     final ticketPrice = (json['ticketPrice'] as num).toDouble();
     final posterImagePath = json['posterImagePath'] as String;
-  
+
     return Movie(
-      id: id,
-      title: title,
-      synopsis: synopsis,
-      ageRating: ageRating,
-      runtime: runtime,
-      screeningTime: screeningTime,
-      ticketPrice: ticketPrice,
-      posterImagePath: posterImagePath
-    );
+        id: id,
+        title: title,
+        synopsis: synopsis,
+        ageRating: ageRating,
+        runtime: runtime,
+        screeningTime: screeningTime,
+        ticketPrice: ticketPrice,
+        posterImagePath: posterImagePath);
   }
 
   Map<String, dynamic> toJson() {
@@ -55,5 +54,4 @@ class Movie {
     };
     return data;
   }
-
 }

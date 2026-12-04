@@ -1,4 +1,3 @@
-
 import 'package:southsea_cinema/models/movie.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
@@ -12,7 +11,7 @@ class MovieRepository {
     if (cachedMovies != null) {
       return cachedMovies;
     }
-    
+
     return const [
       Movie(
         id: 'movie-001',

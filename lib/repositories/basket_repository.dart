@@ -48,7 +48,7 @@ class BasketRepository {
   double getTotal() {
     return getSubtotal();
   }
-  
+
   void clear() {
     _items.clear();
   }

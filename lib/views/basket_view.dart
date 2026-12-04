@@ -85,7 +85,8 @@ class _BasketViewState extends State<BasketView> {
               children: [
                 Text(
                   'Booking #${booking.bookingNumber}',
-                  style: const TextStyle(fontWeight: FontWeight.bold, color: cinemaFontWhite),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, color: cinemaFontWhite),
                 ),
                 Text('£${booking.total.toStringAsFixed(2)}'),
               ],

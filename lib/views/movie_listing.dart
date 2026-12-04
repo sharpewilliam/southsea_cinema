@@ -134,4 +134,5 @@ class _MovieOrderState extends State<MovieOrder> {
             },
           ),
         ));
-  }}
+  }
+}

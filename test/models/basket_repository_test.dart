@@ -30,7 +30,7 @@ void main() {
     BasketRepository.instance.clear();
   });
 
-  group('BasketRepository tests', (){
+  group('BasketRepository tests', () {
     test('starts with an empty basket and zero totals', () {
       final BasketRepository basket = BasketRepository.instance;
       expect(basket.getItems().length, 0);
