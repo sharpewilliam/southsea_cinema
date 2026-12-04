@@ -17,6 +17,15 @@ class BasketView extends StatefulWidget {
 
 class _BasketViewState extends State<BasketView> {
   String _confirmationMessage = '';
+  List<Booking> _bookings = [];
+  bool _loading = true;
+  String _errorMessage = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBookings();
+  }
 
   String _buildSummary(List<BasketItem> items) {
     final List<String> parts = [];
@@ -35,6 +44,31 @@ class _BasketViewState extends State<BasketView> {
     final String minute = now.minute.toString().padLeft(2, '0');
 
     return '$day/$month/${now.year} $hour:$minute';
+  }
+
+  Future<void> _loadBookings() async {
+    try {
+      final List<Booking> bookings =
+          await CinemaDatabase.instance.getAllBookings();
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _bookings = bookings;
+        _loading = false;
+      });
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _errorMessage = 'Could not load bookings: $error';
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _checkout(
