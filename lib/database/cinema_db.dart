@@ -23,4 +23,27 @@ class CinemaDatabase {
     return db;
   }
 
+  Future<Database> _initDB(String fileName) async {
+    final String folder = await getDatabasesPath();
+    final String filePath = join(folder, fileName);
+    final Database db = await openDatabase(
+      filePath,
+      version: 1,
+      onCreate: _createDB,
+    );
+    return db;
+  }
+
+  Future<void> createTables(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS bookings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        booking_number INTEGER NOT NULL,
+        summary TEXT NOT NULL,
+        total REAL NOT NULL,
+        date TEXT NOT NULL
+      )
+    ''');
+  }
+
 }
