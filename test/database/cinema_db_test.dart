@@ -31,7 +31,8 @@ void main() {
 
   test('A booking can be saved and read back', () async {
     final int id = await CinemaDatabase.instance.insertBooking(
-      buildBooking(1001, '1 x The Lord of the Rings: The Return of the King', 12.50),
+      buildBooking(
+          1001, '1 x The Lord of the Rings: The Return of the King', 12.50),
     );
 
     expect(id, greaterThan(0));
@@ -63,5 +64,25 @@ void main() {
       await CinemaDatabase.instance.getNextBookingNumber(),
       1006,
     );
+  });
+
+  test('Bookings are shown with the highest number first', () async {
+    await CinemaDatabase.instance.insertBooking(
+      buildBooking(1001, 'First booking', 12.50),
+    );
+    await CinemaDatabase.instance.insertBooking(
+      buildBooking(1003, 'Third booking', 25.00),
+    );
+    await CinemaDatabase.instance.insertBooking(
+      buildBooking(1002, 'Second booking', 12.50),
+    );
+
+    final List<Booking> bookings =
+        await CinemaDatabase.instance.getAllBookings();
+
+    expect(bookings.length, 3);
+    expect(bookings[0].bookingNumber, 1003);
+    expect(bookings[1].bookingNumber, 1002);
+    expect(bookings[2].bookingNumber, 1001);
   });
 }
