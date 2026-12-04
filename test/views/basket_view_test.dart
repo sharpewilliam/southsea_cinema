@@ -91,4 +91,21 @@ void main() {
       expect(BasketRepository.instance.getItems(), isEmpty);
     },
   );
+
+  testWidgets(
+    'BasketView shows the booking number after checkout',
+    (WidgetTester tester) async {
+      BasketRepository.instance.addItem(testBasketItem);
+
+      await tester.pumpWidget(const MaterialApp(home: BasketView()));
+
+      await tester.tap(find.text('Checkout'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Booking 1001 saved successfully!'),
+        findsOneWidget,
+      );
+    },
+  );
 }
